@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="A personal weekly routine and progress tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Life Tracker — Your Routine Space</title>
+<style>
+:root{--bg:#08090d;--panel:#14151d;--panel2:#1b1d27;--line:rgba(255,255,255,.09);--muted:#9b9eae;--text:#f4f4f7;--white:#fff;--accent:#c9b8ff;--green:#9fe0c0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% 0%,#292832 0%,#111218 38%,#07080c 78%);background-attachment:fixed}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{max-width:1180px;margin:auto;padding:25px 26px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:11px;align-items:center;font-family:Georgia,serif;font-size:20px}.brand-mark{width:36px;height:36px;border:1px solid #555565;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#343541,#12131a);font-size:17px}.tagline{display:block;font:8px/1.4 system-ui;letter-spacing:2px;color:var(--muted);margin-top:2px}
+main{max-width:1180px;margin:0 auto;padding:30px 26px 70px}.screen{animation:appear .35s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(145deg,rgba(29,30,40,.94),rgba(15,16,22,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 80px #0007}
+.auth-wrap{min-height:70vh;display:grid;place-items:center}.auth{width:min(900px,100%);min-height:510px;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}.auth-form{padding:48px 44px}.eyebrow{font-size:10px;letter-spacing:2.6px;color:#c3b8e7;text-transform:uppercase}.auth h1,.hero h1{font:clamp(36px,5vw,54px)/1.04 Georgia,serif;margin:18px 0 12px;letter-spacing:-1.5px}.sub{color:var(--muted);font-size:13px;line-height:1.7;max-width:390px}.switch{display:flex;background:#292a34;padding:4px;border-radius:12px;margin:28px 0 23px}.switch button{width:50%;border:0;background:transparent;color:#b7b8c3;padding:11px;border-radius:9px;font-size:12px}.switch button.active{background:#f1f0f4;color:#17171d}
+label{display:block;font-size:10px;color:#aeb0bd;letter-spacing:1px;text-transform:uppercase;margin:16px 0 8px}input{width:100%;border:1px solid #343641;border-radius:11px;padding:14px 15px;background:#0e0f15;color:white;outline:none}input:focus{border-color:#b7a5f2;box-shadow:0 0 0 3px #b7a5f21c}input::placeholder{color:#666978}
+.primary{width:100%;border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(100deg,#f5f3f8,#c9c5d2);color:#17171d;font-weight:700;margin-top:19px;transition:.2s}.primary:hover{transform:translateY(-1px);filter:brightness(1.06)}.tiny{font-size:10px;color:#777987;line-height:1.6;margin-top:17px}
+.auth-art{background:radial-gradient(circle at 50% 45%,#4a4b56 0,#292a34 36%,#191a22 70%);display:grid;place-items:center;position:relative;overflow:hidden}.orb{width:180px;height:180px;border-radius:50%;border:1px solid #ffffff22;background:radial-gradient(circle at 35% 25%,#4a4b58,#15161e 70%);box-shadow:0 20px 50px #0008;display:grid;place-items:center}.orb span{font-size:58px;color:#f4f1ff}.spark{position:absolute;color:#e5dfff}.spark.one{top:20%;left:22%}.spark.two{top:31%;right:17%}.spark.three{bottom:20%;left:20%}.art-caption{position:absolute;bottom:28px;font-size:9px;letter-spacing:3px;color:#c4c4ce}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.topline h2{font:32px Georgia,serif;margin:7px 0}.muted{color:var(--muted)}.pill{border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:#d5d2df;font-size:11px;background:#ffffff08}
+.hero{padding:28px 30px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font-size:39px;margin:10px 0}.hero p{margin:0;color:var(--muted);font-size:13px}.hero .date{font-size:11px;color:#c4b8ed;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.section{padding:24px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.section h3{margin:0;font:22px Georgia,serif}.section-head small{color:var(--muted);font-size:11px}
+.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.progress-card{padding:17px;border-radius:16px;background:#ffffff07;border:1px solid var(--line)}.progress-label{font-size:11px;color:var(--muted)}.progress-number{font:35px Georgia,serif;margin:8px 0}.bar{height:7px;border-radius:10px;background:#ffffff13;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a995e9,#d8cfff);border-radius:10px;transition:width .3s}.progress-card small{display:block;color:#777987;font-size:10px;margin-top:9px}
+.activity-list{display:grid;gap:9px}.activity{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#ffffff06;border:1px solid var(--line);border-radius:13px}.activity input[type=checkbox]{appearance:none;width:19px;height:19px;flex:0 0 19px;padding:0;border:1px solid #6b6879;border-radius:6px;background:#11121a;cursor:pointer}.activity input:checked{background:#c7b7f3;border-color:#c7b7f3}.activity input:checked:after{content:"✓";display:block;color:#17141f;text-align:center;font-weight:900;line-height:17px}.activity.done .act-name{text-decoration:line-through;color:#7d8190}.act-info{flex:1}.act-name{font-size:13px}.act-time{font-size:10px;color:#9294a2;margin-top:4px}.empty{padding:22px;text-align:center;border:1px dashed #41414c;border-radius:13px;color:#9294a2;font-size:12px;line-height:1.7}
+.day-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.day-tabs button{border:1px solid var(--line);background:#ffffff06;color:#b9bbc7;padding:8px 13px;border-radius:9px;font-size:11px}.day-tabs button.active{background:#d8cff2;color:#191720;border-color:#d8cff2}
+.slot{display:grid;grid-template-columns:130px 1fr 34px;gap:9px;margin:9px 0}.slot input{padding:11px 12px;font-size:12px}.remove{border:1px solid var(--line);background:#ffffff08;color:#aaa;border-radius:10px}.add{border:1px dashed #6e687f;background:#ffffff06;color:#d8cafa;padding:10px 14px;border-radius:10px;font-size:12px;margin-top:7px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.actions .primary{width:auto;margin:0}.secondary{border:1px solid var(--line);background:#ffffff08;color:#ddd;padding:13px 18px;border-radius:11px}
+.footer-note{font-size:10px;color:#727583;margin-top:20px;line-height:1.6}
+@media(max-width:760px){main{padding:15px 15px 45px}header{padding:18px 16px}.auth{grid-template-columns:1fr}.auth-art{display:none}.auth-form{padding:34px 25px}.grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.slot{grid-template-columns:105px 1fr 34px}.topline{align-items:flex-start}.topline h2{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark">✦</div><div>Life Tracker<span class="tagline">YOUR LIFE, IN RHYTHM</span></div></div>
+  <div id="headerRight" class="pill">A SPACE FOR YOUR GOALS</div>
+</header>
+<main>
+<section id="authScreen" class="screen auth-wrap">
+ <div class="auth card">
+  <div class="auth-form">
+   <div class="eyebrow">YOUR LIFE, IN RHYTHM</div>
+   <h1 id="authTitle">Welcome<br>back.</h1>
+   <p class="sub" id="authSub">Sign in to pick up where you left off. Your routines and progress stay saved on this device.</p>
+   <div class="switch"><button id="loginTab" class="active" type="button">Log in</button><button id="createTab" type="button">Create account</button></div>
+   <form id="authForm">
+    <label for="username">Your name</label><input id="username" placeholder="e.g. Alex" autocomplete="name" required>
+    <label for="password">Access password</label><input id="password" type="password" placeholder="Enter your password" required>
+    <button class="primary" id="authSubmit">Log in →</button>
+   </form>
+   <p class="tiny">Your routine data and progress are saved on this device.</p>
+  </div>
+  <div class="auth-art"><span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✧</span><div class="orb"><span>◐</span></div><div class="art-caption">YOUR SPACE. YOUR PACE.</div></div>
+ </div>
+</section>
+
+<section id="routineScreen" class="screen hidden">
+ <div class="topline"><div><div class="eyebrow">STEP 01 · BUILD YOUR WEEK</div><h2>Design your rhythm.</h2><div class="muted" style="font-size:13px">Add the activities you want to make time for, Monday through Saturday.</div></div><div class="pill">MON — SAT</div></div>
+ <div class="card section">
+  <div class="day-tabs" id="routineDays"></div>
+  <div id="slots"></div>
+  <button class="add" id="addSlot">＋ Add a time slot</button>
+  <div class="actions"><button class="primary" id="saveRoutine">Save routine & continue →</button><button class="secondary" id="skipRoutine">I'll do this later</button></div>
+  <div class="footer-note">Tip: Keep your plan realistic. You can come back and edit your routine whenever you need.</div>
+ </div>
+</section>
+
+<section id="dashboardScreen" class="screen hidden">
+ <div class="topline"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h2>Progress, in motion.</h2></div><div class="actions" style="margin:0"><button class="secondary" id="editRoutine">Edit routine</button><button class="secondary" id="logout">Log out</button></div></div>
+ <div class="hero card"><div><div class="date" id="todayLabel"></div><h1>Keep showing up<span style="color:#c7b7f3">.</span></h1><p id="welcomeLine">Small steps make a meaningful difference.</p></div><div class="pill" id="todayCount">0 / 0 completed today</div></div>
+ <div class="grid">
+  <div class="card section">
+   <div class="section-head"><h3>Your progress</h3><small>Consistency over time</small></div>
+   <div class="progress-grid">
+    <div class="progress-card"><div class="progress-label">THIS WEEK</div><div class="progress-number" id="weekPct">0%</div><div class="bar"><span id="weekBar"></span></div><small id="weekDetail">0 of 0 activities completed</small></div>
+    <div class="progress-card"><div class="progress-label">THIS MONTH</div><div class="progress-number" id="monthPct">0%</div><div class="bar"><span id="monthBar"></span></div><small id="monthDetail">0 of 0 activities completed</small></div>
+   </div>
+   <p class="footer-note">Progress is calculated from the routine slots you scheduled and checked off.</p>
+  </div>
+  <div class="card section">
+   <div class="section-head"><h3>Today's activities</h3><small id="todayDay"></small></div>
+   <div id="todayActivities" class="activity-list"></div>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const SHORT=["Mon","Tue","Wed","Thu","Fri","Sat"];
+const $=id=>document.getElementById(id);
+const getData=()=>JSON.parse(localStorage.getItem("lifeTrackerData")||"{}");
+const setData=d=>localStorage.setItem("lifeTrackerData",JSON.stringify(d));
+let mode="login",selectedDay=0,editingSlots=[];
+function show(id){["authScreen","routineScreen","dashboardScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("createTab").classList.toggle("active",m==="create");$("authTitle").innerHTML=m==="login"?"Welcome<br>back.":"Start your<br>next chapter."; $("authSub").textContent=m==="login"?"Sign in to pick up where you left off. Your routines and progress stay saved on this device.":"Create your personal space and start building a routine that works for you."; $("authSubmit").textContent=m==="login"?"Log in →":"Create my space →";}
+$("loginTab").onclick=()=>setMode("login");$("createTab").onclick=()=>setMode("create");
+$("authForm").addEventListener("submit",e=>{e.preventDefault();const name=$("username").value.trim(),pass=$("password").value; if(pass!=="admin of website"){alert("That password doesn't match. Try the demo access password shown below.");return;}let d=getData();if(mode==="create"){d={name,routines:{},checks:{}};}else{d.name=d.name||name;}d.name=name;setData(d);$("headerRight").textContent="WELCOME, "+name.toUpperCase();if(mode==="create"||!Object.keys(d.routines||{}).length){initRoutine();show("routineScreen");}else{renderDashboard();show("dashboardScreen");}});
+function initRoutine(){let d=getData();editingSlots=Array.from({length:6},(_,i)=>(d.routines&&d.routines[i])?d.routines[i].map(s=>({...s})):[]);selectedDay=0;renderRoutine();}
+function renderRoutine(){ $("routineDays").innerHTML=DAYS.map((d,i)=>`<button class="${i===selectedDay?"active":""}" data-day="${i}">${SHORT[i]}</button>`).join("");$("routineDays").querySelectorAll("button").forEach(b=>b.onclick=()=>{selectedDay=+b.dataset.day;renderRoutine();});const list=editingSlots[selectedDay];$("slots").innerHTML=list.length?list.map((s,i)=>`<div class="slot"><input aria-label="Time" type="time" value="${s.time||""}" data-i="${i}" data-k="time"><input aria-label="Activity" placeholder="What will you do?" value="${escapeHtml(s.activity||"")}" data-i="${i}" data-k="activity"><button class="remove" data-remove="${i}" aria-label="Remove slot">×</button></div>`).join(""):'<div class="empty">No activities added for '+DAYS[selectedDay]+'.<br>Use “Add a time slot” to start planning.</div>';
+$("slots").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{editingSlots[selectedDay][+inp.dataset.i][inp.dataset.k]=inp.value;});$("slots").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{editingSlots[selectedDay].splice(+b.dataset.remove,1);renderRoutine();});}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("addSlot").onclick=()=>{editingSlots[selectedDay].push({time:"",activity:""});renderRoutine();};
+function saveRoutine(){let d=getData();d.routines={};editingSlots.forEach((arr,i)=>d.routines[i]=arr.filter(s=>s.activity.trim()).map(s=>({time:s.time,activity:s.activity.trim()})));setData(d);renderDashboard();show("dashboardScreen");}
+$("saveRoutine").onclick=saveRoutine;$("skipRoutine").onclick=()=>{saveRoutine();};
+$("editRoutine").onclick=()=>{initRoutine();show("routineScreen");};
+$("logout").onclick=()=>{show("authScreen");$("password").value="";};
+function localDate(dt){return [dt.getFullYear(),String(dt.getMonth()+1).padStart(2,"0"),String(dt.getDate()).padStart(2,"0")].join("-");}
+function dateRange(start,end){let a=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))a.push(new Date(d));return a;}
+function dayIndex(date){let x=date.getDay();return x===0?-1:x-1;}
+function slotsForDate(d,date){let i=dayIndex(date);return i>=0&&i<6?(d.routines?.[i]||[]):[];}
+function calcProgress(d,dates){let total=0,done=0;dates.forEach(dt=>{let key=localDate(dt);slotsForDate(d,dt).forEach((s,i)=>{total++;if(d.checks?.[key]?.[i])done++;});});return {total,done,pct:total?Math.round(done/total*100):0};}
+function renderDashboard(){let d=getData(),now=new Date(),idx=dayIndex(now),key=localDate(now);$("todayLabel").textContent=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}).toUpperCase();$("welcomeLine").textContent="Welcome back, "+(d.name||"there")+". Small steps add up."; $("todayDay").textContent=idx>=0?DAYS[idx]:"Sunday";let todays=slotsForDate(d,now),checks=d.checks?.[key]||{};let completed=todays.filter((s,i)=>checks[i]).length;$("todayCount").textContent=completed+" / "+todays.length+" completed today";
+$("todayActivities").innerHTML=todays.length?todays.map((s,i)=>`<label class="activity ${checks[i]?"done":""}"><input type="checkbox" data-check="${i}" ${checks[i]?"checked":""}><span class="act-info"><span class="act-name">${escapeHtml(s.activity)}</span><span class="act-time">${s.time||"Any time"}</span></span></label>`).join(""):'<div class="empty">No activities planned for today.<br>Use “Edit routine” to add your schedule.</div>';
+$("todayActivities").querySelectorAll("[data-check]").forEach(box=>box.onchange=()=>{let data=getData();data.checks=data.checks||{};data.checks[key]=data.checks[key]||{};data.checks[key][box.dataset.check]=box.checked;setData(data);renderDashboard();});
+let monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-(monday.getDay()===0?6:monday.getDay()-1));let sunday=new Date(monday);sunday.setDate(monday.getDate()+6);let week=calcProgress(d,dateRange(monday,sunday));let first=new Date(now.getFullYear(),now.getMonth(),1),last=new Date(now.getFullYear(),now.getMonth()+1,0);let month=calcProgress(d,dateRange(first,last));
+$("weekPct").textContent=week.pct+"%";$("weekBar").style.width=week.pct+"%";$("weekDetail").textContent=week.done+" of "+week.total+" activities completed";$("monthPct").textContent=month.pct+"%";$("monthBar").style.width=month.pct+"%";$("monthDetail").textContent=month.done+" of "+month.total+" activities completed";
+}
+if(getData().name){$("username").value=getData().name;}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA offline setup:", err));
+  });
+}
+</script>
+</body>
+</html>
